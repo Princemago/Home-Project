@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marci Metzger Homes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body{background:#f8f9fa;font-family: 'Inter', sans-serif; margin:0; scroll-behavior:smooth; opacity:0; transition:opacity 1.2s ease;}
+    body.loaded{opacity:1;}
+    .brand-title{font-size:34px;font-weight:600;letter-spacing:2px;border-bottom:2px solid #000;display:inline-block;padding-bottom:2px;}
+    .brand-sub{font-family:'Georgia', serif;font-style:italic;font-size:22px;margin-top:-6px;}
+    .property-card img{height:200px;object-fit:cover; transition: transform 0.5s ease, box-shadow 0.5s ease;}
+    .modal-img{height:100%; width:100%; object-fit:contain;}
+    section {min-height:100vh; display:flex; align-items:center; justify-content:center; position:relative; opacity:0; transform:translateY(50px); transition: all 1s ease-out;}
+    section.in-view{opacity:1; transform:translateY(0);}
+    html {scroll-behavior:smooth;}
+    .parallax-bg {position:absolute; top:0; left:0; width:100%; height:100%; background-size:cover; background-position:center; z-index:0; transition: transform 0.3s ease-out;}
+    .section-content {position:relative; z-index:1; width:100%;}
+
+    /* HERO SECTION */
+    .hero-section {min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden;}
+    .hero-section img {position:absolute;width:100%;height:100%;object-fit:cover;z-index:0; transition: transform 0.5s ease;}
+    .hero-section .overlay {background:rgba(0,0,0,0.55); position:absolute; top:0; left:0; width:100%; height:100%; z-index:0;}
+    .hero-section .container {text-align: center; z-index:1; color:#fff;}
+    .hero-section h1{font-family:'Oswald',sans-serif;font-size:3rem;}
+
+    /* AGENT */
+    #agent img{opacity:1; transform: scale(1); transition: transform 0.5s ease;}
+    #agent img.rounded-circle {border-radius:50%;}
+    #agent .container {text-align:left; display:flex; flex-direction:row; align-items:center; justify-content:center; gap:2rem;}
+    #agent .details {max-width:600px;}
+    @media (max-width: 992px) {#agent .container {flex-direction:column; text-align:center;}}
+
+    /* FEATURES CAROUSEL */
+    #featuresCarousel {background:#000; color:#fff; width:100%; min-height:100vh; display:flex; align-items:center; justify-content:center;}
+    #featuresCarousel .feature-text {color:#fff;}
+    #featuresCarousel .feature-text h2 {font-family:'Oswald',sans-serif; font-size:3rem; margin-bottom:1rem;}
+    #featuresCarousel .feature-text p {font-size:1.2rem;}
+    #featuresCarousel .feature-image img {max-height:500px; object-fit:cover; transition: transform 0.8s ease, filter 0.8s ease;}
+    @media (max-width: 768px) {#featuresCarousel .feature-text h2 {font-size:2rem;}}
+
+    /* SEARCH + GALLERY */
+    #searchGallery{min-height:100vh; background:#111; color:#fff; padding:0; flex-direction:row;}
+    #searchGallery .bg-dark{backdrop-filter:blur(10px);}
+    #galleryScroll{display:flex; gap:1rem; overflow-x:auto; scroll-behavior:smooth; padding:1rem; perspective:1200px;}
+    #galleryScroll::-webkit-scrollbar{display:none;}
+    #galleryScroll{-ms-overflow-style:none;scrollbar-width:none;}
+    #galleryScroll img.gallery-thumb{flex:0 0 auto; height:220px; border-radius:12px; transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease; opacity:0.7; cursor:pointer; transform: scale(0.9) rotateY(0deg); box-shadow:0 8px 15px rgba(0,0,0,0.25);}
+    #galleryScroll img.gallery-thumb.active{opacity:1; transform: scale(1) rotateY(0deg); box-shadow:0 20px 35px rgba(0,0,0,0.4);}
+    #galleryScroll img.gallery-thumb:hover{transform: scale(1.08) rotateY(0deg); box-shadow:0 30px 50px rgba(0,0,0,0.5),0 0 15px rgba(255,255,255,0.2);}
+    #galleryContainer>.btn{background:rgba(255,255,255,0.15); color:#fff; border:none; width:50px; height:50px; font-size:1.8rem; transition: all 0.3s ease; border-radius:50%;}
+    #galleryContainer>.btn:hover{background:rgba(255,255,255,0.35); transform:scale(1.2);}
+
+    /* SOCIAL FOOTER */
+    #socialMedia{min-height:20vh; background:#111; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:1rem; padding:2rem 0;}
+    .social-icon {display:flex; justify-content:center; align-items:center; width:50px; height:50px; font-size:1.2rem; border-radius:50%; color:#fff; background: linear-gradient(45deg, #ff3cac, #784ba0, #2b86c5, #f9d423); background-size: 300% 300%; animation: gradientRotate 8s ease infinite, floatIcons 6s ease-in-out infinite; box-shadow:0 0 15px rgba(255,255,255,0.3); transition: transform 0.3s ease, box-shadow 0.3s ease;}
+    .social-icon:hover { transform: scale(1.2) rotate(10deg); box-shadow:0 0 25px rgba(255,255,255,0.6);}
+    @keyframes gradientRotate {0% {background-position:0% 50%;} 50% {background-position:100% 50%;} 100% {background-position:0% 50%;}}
+    @keyframes floatIcons {0%,100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-10px) rotate(5deg); }}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container py-2">
+    <a class="navbar-brand d-flex flex-column" href="#">
+      <span class="brand-title">MARCI METZGER</span>
+      <span class="brand-sub">Homes</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#agent">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#featuresCarousel">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#searchGallery">Search</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contactSection">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="#socialMedia">Social</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero-section" data-parallax data-parallax-speed="0.3">
+  <img src="photos/pic1.jpg" class="parallax-bg" alt="Hero Image">
+  <div class="overlay parallax-bg"></div>
+  <div class="container section-content">
+    <h1 class="fw-bold mb-3 display-4 text-white">MARCI METZGER - THE RIDGE REALTY GROUP</h1>
+    <p class="fs-4 text-white">Pahrump Realtor</p>
+  </div>
+</section>
+
+<!-- AGENT -->
+<section id="agent" class="bg-light" data-parallax data-parallax-speed="0.1">
+  <div class="container section-content py-5">
+    <div class="row align-items-center flex-wrap">
+      <div class="col-md-4 text-center mb-4 mb-md-0">
+        <img src="photos/1x1.jpg" alt="Marci Metzger" class="img-fluid rounded shadow rounded-circle" style="max-height:300px; object-fit:cover;">
+      </div>
+      <div class="col-md-8 details">
+        <h2 class="fw-bold">Meet Marci Metzger</h2>
+        <p class="fs-5 text-muted">REALTOR FOR NEARLY 3 DECADES!</p>
+        <p>Marci Metzger has been guiding families and homebuyers in finding their dream homes for almost 30 years. With extensive knowledge of the local real estate market and a commitment to exceptional service, she ensures every client finds the perfect home.</p>
+        <p class="fw-bold mb-0">Contact:</p>
+        <p class="fs-5">📞 206-919-6886</p>
+        <a href="tel:2069196886" class="btn btn-primary">Call Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES CAROUSEL -->
+<section id="featuresCarousel" data-parallax data-parallax-speed="0.05">
+  <div class="container section-content py-5">
+    <div id="carouselFeatures" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="row align-items-center justify-content-center">
+            <div class="col-md-6 feature-text text-center">
+              <h2>GET IT SOLD</h2>
+            </div>
+            <div class="col-md-6 feature-image text-center">
+              <img src="photos/shrinkpg4.jpg" class="img-fluid rounded shadow carousel-click" alt="Get It Sold">
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="row align-items-center justify-content-center">
+            <div class="col-md-6 feature-text">
+              <h2>Top Residential Sales</h2>
+              <p>We helped nearly 90 clients in 2021, and closed 28.5 million in sales!</p>
+            </div>
+            <div class="col-md-6 feature-image text-center">
+              <img src="photos/shrinkpg1.png" class="img-fluid rounded shadow carousel-click" alt="Top Residential Sales">
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="row align-items-center justify-content-center">
+            <div class="col-md-6 feature-text">
+              <h2>Don't Just List it</h2>
+              <p>We exhaust every avenue to ensure our listings are at the fingertips of every possible buyer, getting you top dollar for your home.</p>
+            </div>
+            <div class="col-md-6 feature-image text-center">
+              <img src="photos/shrinkpg2.png" class="img-fluid rounded shadow carousel-click" alt="Don't Just List it">
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="row align-items-center justify-content-center">
+            <div class="col-md-6 feature-text">
+              <h2>Guide to Buyers</h2>
+              <p>Nobody knows the market like we do. Enjoy having a pro at your service. Market analysis, upgrades lists, contractors on speed dial, & more!</p>
+            </div>
+            <div class="col-md-6 feature-image text-center">
+              <img src="photos/shrinkpg3.png" class="img-fluid rounded shadow carousel-click" alt="Guide to Buyers">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH + GALLERY -->
+<section id="searchGallery" class="d-flex align-items-center" data-parallax data-parallax-speed="0.1">
+  <div class="container section-content h-100 py-5">
+    <div class="row g-4 h-100 align-items-center justify-content-center">
+      <div class="col-lg-4 col-md-6 h-100 d-flex align-items-center">
+        <div class="p-4 bg-dark rounded-4 shadow-lg w-100">
+          <h2 class="fw-bold mb-4 text-center" style="font-family:'Oswald',sans-serif;">Search Listings</h2>
+          <form id="searchForm" class="row g-3">
+            <div class="col-12"><input type="text" id="location" class="form-control form-control-lg bg-dark text-white border-light" placeholder="Location"></div>
+            <div class="col-12"><select id="type" class="form-select form-select-lg bg-dark text-white border-light"><option value="">Any Type</option><option value="house">House</option><option value="condo">Condo</option><option value="lot">Lot</option></select></div>
+            <div class="col-6"><select id="bedrooms" class="form-select form-select-lg bg-dark text-white border-light"><option value="">Bedrooms</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+            <div class="col-6"><select id="baths" class="form-select form-select-lg bg-dark text-white border-light"><option value="">Baths</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></div>
+            <div class="col-6"><input type="number" id="minPrice" class="form-control form-control-lg bg-dark text-white border-light" placeholder="Min Price"></div>
+            <div class="col-6"><input type="number" id="maxPrice" class="form-control form-control-lg bg-dark text-white border-light" placeholder="Max Price"></div>
+            <div class="col-12 text-center mt-3"><button type="submit" class="btn btn-primary btn-lg w-100 shadow-sm">Search Now</button></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-8 col-md-12 h-100 d-flex align-items-center mt-4 mt-lg-0">
+        <div id="galleryContainer" class="position-relative overflow-hidden rounded-4 shadow-lg w-100">
+          <button class="btn position-absolute start-0 top-50 translate-middle-y" id="galleryPrev">&#10094;</button>
+          <div id="galleryScroll">
+            <img src="photos/photo_gallery1.jpg" onclick="openGalleryModal(this.src)" class="gallery-thumb">
+            <img src="photos/photo_gallery2.jpg" onclick="openGalleryModal(this.src)" class="gallery-thumb">
+            <img src="photos/photo_gallery3.jpg" onclick="openGalleryModal(this.src)" class="gallery-thumb">
+            <img src="photos/photo_gallery4.jpg" onclick="openGalleryModal(this.src)" class="gallery-thumb">
+            <img src="photos/photo_gallery5.jpg" onclick="openGalleryModal(this.src)" class="gallery-thumb">
+            <img src="photos/photo_gallery6.jpg" onclick="openGalleryModal(this.src)" class="gallery-thumb">
+          </div>
+          <button class="btn position-absolute end-0 top-50 translate-middle-y" id="galleryNext">&#10095;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT & MAP SECTION -->
+<section id="contactSection" class="bg-light d-flex align-items-center">
+  <div class="container section-content py-5">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <h2 class="fw-bold mb-4" style="font-family:'Oswald',sans-serif;">Call or Visit / Send Message</h2>
+        <form id="contactForm" class="row g-3">
+          <div class="col-12"><input type="text" class="form-control form-control-lg" placeholder="Name"></div>
+          <div class="col-12"><input type="email" class="form-control form-control-lg" placeholder="Email*" required></div>
+          <div class="col-12"><textarea class="form-control form-control-lg" rows="5" placeholder="Message"></textarea></div>
+          <div class="col-12"><button type="submit" class="btn btn-primary btn-lg w-100">Send</button></div>
+        </form>
+        <p class="mt-2 small text-muted">This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.</p>
+        <hr>
+        <p>Message us on WhatsApp</p>
+        <p><strong>Marci Metzger - THE RIDGE REALTY GROUP</strong></p>
+        <p>3190 HW-160, Suite F, Pahrump, Nevada 89048, United States</p>
+        <p><a href="tel:2069196886">(206) 919-6886</a></p>
+        <p><strong>Office Hours</strong></p>
+        <p>Open daily: 8:00 am - 7:00 pm</p>
+        <p>Appointments outside office hours available upon request. Just call!</p>
+      </div>
+      <div class="col-lg-6">
+        <div class="rounded shadow overflow-hidden">
+          <img src="photos/map1.png" alt="Map Location" class="img-fluid w-100">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL FOOTER -->
+<section id="socialMedia" class="py-5 d-flex justify-content-center">
+  <a href="https://www.facebook.com/MarciHomes/" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+  <a href="https://www.instagram.com/marciandlauren_nvrealtors/" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+  <a href="https://www.linkedin.com/in/marci-metzger-30642496/" target="_blank" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+  <a href="https://www.yelp.com/biz/marci-metzger-the-ridge-realty-pahrump" target="_blank" class="social-icon"><i class="fab fa-yelp"></i></a>
+</section>
+
+<!-- PROPERTY MODAL -->
+<div class="modal fade" id="propertyModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle">Property Title</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body d-flex justify-content-center align-items-center">
+        <img id="modalImage" class="modal-img" src="" alt="">
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="py-4 text-center bg-dark text-white">
+  <p>© <span id="year"></span> Marci Metzger Homes</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  document.body.classList.add("loaded");
+  document.getElementById("year").textContent=new Date().getFullYear();
+});
+
+// Scroll animation for sections
+const sections = document.querySelectorAll("section");
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add("in-view");}
+  });
+},{threshold:0.2});
+sections.forEach(section=>observer.observe(section));
+
+// Parallax backgrounds
+window.addEventListener('scroll', function(){
+  document.querySelectorAll('[data-parallax]').forEach(sec=>{
+    const speed = parseFloat(sec.getAttribute('data-parallax-speed')) || 0.2;
+    const bg = sec.querySelector('.parallax-bg');
+    if(bg) bg.style.transform = `translateY(${window.scrollY*speed}px)`;
+  });
+});
+
+// Gallery scroll buttons
+const gallery = document.getElementById("galleryScroll");
+const galleryPrev = document.getElementById("galleryPrev");
+const galleryNext = document.getElementById("galleryNext");
+
+galleryPrev.addEventListener("click", () => {
+  gallery.scrollBy({ left: -gallery.offsetWidth * 0.8, behavior: 'smooth' });
+});
+galleryNext.addEventListener("click", () => {
+  gallery.scrollBy({ left: gallery.offsetWidth * 0.8, behavior: 'smooth' });
+});
+
+// Open gallery modal
+function openGalleryModal(src){
+  document.getElementById("modalImage").src=src; 
+  new bootstrap.Modal(document.getElementById("propertyModal")).show();
+}
+
+// Open carousel images in modal
+document.querySelectorAll('.carousel-click').forEach(img=>{
+  img.addEventListener('click',()=>openGalleryModal(img.src));
+});
+</script>
+
+</body>
+</html>
